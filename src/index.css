@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    @apply bg-afca-light text-gray-800 font-sans antialiased;
+    margin: 0;
+  }
+  #root {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-afca-navy text-white font-semibold rounded-lg
+           hover:bg-afca-blue transition-colors duration-150 focus:outline-none focus:ring-2
+           focus:ring-afca-blue focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-white text-afca-navy font-semibold rounded-lg
+           border border-afca-border hover:border-afca-blue hover:text-afca-blue transition-colors duration-150
+           focus:outline-none focus:ring-2 focus:ring-afca-blue focus:ring-offset-2;
+  }
+  .btn-gold {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-afca-gold text-afca-navy font-semibold rounded-lg
+           hover:brightness-95 transition-all duration-150 focus:outline-none focus:ring-2
+           focus:ring-afca-gold focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .form-input {
+    @apply w-full px-4 py-2.5 border border-afca-border rounded-lg text-gray-800 placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-afca-blue focus:border-transparent transition duration-150
+           bg-white;
+  }
+  .form-label {
+    @apply block text-sm font-medium text-afca-navy mb-1.5;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-card p-8;
+  }
+}
